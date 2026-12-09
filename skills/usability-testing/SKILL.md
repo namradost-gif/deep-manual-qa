@@ -13,7 +13,7 @@ This is a heuristic and task-based evaluation. It does **not** replace research 
 
 - **Scope:** web applications only; otherwise say it is out of scope and stop.
 - **Language:** write the report and findings in the user's conversation language. Translate template headings; keep URLs, code and UI strings as-is.
-- **Tool:** use the available browser or computer-use tool to interact with the app. If none is available, give the user exact manual steps and ask them to report what they see.
+- **Tool:** use the highest available tier from `../deep-manual-qa/references/browser-access.md`: a browser tool, else an installed browser from the command line (no interaction), else guided manual mode (exact steps for the user, who reports observations or screenshots). Say which tier you used; everything it cannot cover is **Not Tested**.
 - **Safety:** use test accounts and test data only. No destructive actions, purchases, external submissions or irreversible operations without explicit authorization.
 - **Browser:** never run browser-driving agents in parallel; use your own tab and close what you opened.
 - **Honesty:** never invent business requirements or expected behavior; state assumptions. Distinguish observation from interpretation. Never claim evidence (screenshot etc.) you did not capture.

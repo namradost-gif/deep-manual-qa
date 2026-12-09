@@ -14,6 +14,22 @@ Each specialist skill has a `references/` folder (checklists, methods) and a `te
 ## Optional subagent
 `manual-test-runner` runs a full session in its own context and returns one report. Use it only on request, and never alongside other browser-using agents.
 
+## Requirements: browser access
+
+The plugin provides the **method** (checklists, rules, report formats). It does **not** open or drive a browser itself and bundles no MCP server, so it never conflicts with a browser tool you already use.
+
+For a full interactive run you need one browser-driving tool already available in Claude Code, for example the Claude in Chrome extension, Playwright MCP, or computer use. Use only one at a time.
+
+The skills pick the best tier available and always say which one was used:
+
+1. **Browser tool:** full testing (clicks, keyboard, forms, screenshots, DOM, several browsers if supported).
+2. **Installed Chrome or Edge from the command line:** rendered DOM and screenshots at several widths, no interaction (no keyboard, clicks, audio). See `skills/deep-manual-qa/references/browser-access.md`.
+3. **No browser at all - guided manual mode:** Claude fetches static HTML if the URL is reachable, gives you exact manual steps, and you report observations, paste screenshots or paste DOM/Lighthouse/axe output. Claude analyzes them and writes the report, labelling the evidence as user-reported.
+
+Anything a tier cannot cover is reported as **Not Tested**, never as passed.
+
+If you have no browser tool and want one, installing Playwright MCP or the Claude in Chrome extension is your choice; the plugin will use it automatically. Your organization may restrict such tools.
+
 ## Install
 `/plugin marketplace add <path-or-repo>` then `/plugin install deep-manual-qa`.
 
@@ -31,3 +47,5 @@ Reports are written in the language you use in the conversation.
 
 ## Development
 `python -m unittest discover -s tests` and `python tools/validate_plugin.py .`
+
+`tools/png_contrast.py` estimates text contrast from a screenshot region (approximate, stdlib only).
