@@ -12,19 +12,40 @@ import sys
 REF = re.compile(r"`([^`\s<>*]+/[^`\s<>*]*\.(?:md|py|json))`")
 
 
+def _scalar(value):
+    """Parse a one-line YAML scalar the way a strict parser would; raise ValueError if invalid."""
+    value = value.strip()
+    if value.startswith('"'):
+        return json.loads(value)  # double-quoted YAML scalars we write are valid JSON strings
+    if value.startswith("'"):
+        if not value.endswith("'") or len(value) < 2:
+            raise ValueError("unterminated single-quoted string")
+        return value[1:-1].replace("''", "'")
+    if ": " in value or " #" in value or value.endswith(":"):
+        raise ValueError("unquoted value contains ': ' or ' #' (quote it)")
+    return value
+
+
 def _frontmatter(path):
+    """Return (dict, error). error is a message when the YAML would not parse strictly."""
     text = path.read_text(encoding="utf-8-sig")
     if not text.startswith("---"):
-        return None
+        return None, None
     parts = text.split("---", 2)
     if len(parts) < 3:
-        return None
+        return None, None
     fm = {}
-    for line in parts[1].splitlines():
-        if ":" in line and not line.startswith((" ", "\t")):
-            k, v = line.split(":", 1)
-            fm[k.strip()] = v.strip()
-    return fm
+    for n, line in enumerate(parts[1].splitlines(), start=2):
+        if not line.strip() or line.startswith((" ", "	", "#")):
+            continue
+        if ":" not in line:
+            return None, f"frontmatter line {n}: not a 'key: value' pair"
+        k, v = line.split(":", 1)
+        try:
+            fm[k.strip()] = _scalar(v)
+        except ValueError as e:
+            return None, f"frontmatter line {n} ({k.strip()}): {e}"
+    return fm, None
 
 
 def _json(path, errors, label):
@@ -81,8 +102,11 @@ def validate(root):
     skills = sorted((root / "skills").glob("*/SKILL.md"))
     agents = sorted((root / "agents").glob("*.md"))
     for path, dirname in [(p, p.parent.name) for p in skills] + [(p, None) for p in agents]:
-        fm = _frontmatter(path)
+        fm, problem = _frontmatter(path)
         label = str(path.relative_to(root))
+        if problem:
+            errors.append(f"{label}: invalid YAML: {problem}")
+            continue
         if fm is None:
             errors.append(f"{label}: missing frontmatter")
             continue

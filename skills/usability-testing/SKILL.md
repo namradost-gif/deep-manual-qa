@@ -1,6 +1,6 @@
 ---
 name: usability-testing
-description: Heuristic and task-based usability evaluation of a web application: navigation, user flows, forms, feedback, error handling. Use when asked for usability testing, UX review, heuristic evaluation, user journey or workflow analysis, or to find confusing or inefficient interface behavior.
+description: "Heuristic and task-based usability evaluation of a web application: navigation, user flows, forms, feedback, error handling. Use when asked for usability testing, UX review, heuristic evaluation, user journey or workflow analysis, or to find confusing or inefficient interface behavior."
 ---
 
 # Usability Testing

@@ -1,6 +1,6 @@
 ---
 name: deep-manual-qa
-description: Coordinator for manual QA of a web application. Plans the scope, picks and runs the usability, accessibility, compatibility and localization testing skills in sequence, validates and de-duplicates findings, and produces one consolidated QA report. Use for broad or multi-area testing requests such as "test this web app", "do a QA pass", "full manual testing", or when more than one testing type is needed.
+description: "Coordinator for manual QA of a web application. Plans the scope, picks and runs the usability, accessibility, compatibility and localization testing skills in sequence, validates and de-duplicates findings, and produces one consolidated QA report. Use for broad or multi-area testing requests such as \"test this web app\", \"do a QA pass\", \"full manual testing\", or when more than one testing type is needed."
 ---
 
 # Deep Manual QA (coordinator)

@@ -1,6 +1,6 @@
 ---
 name: compatibility-testing
-description: Compatibility evaluation of a web application across browsers, viewport sizes, resolutions, zoom levels, and mobile or touch environments where available, compared against a baseline. Use when asked for compatibility testing, cross-browser testing, responsive testing, browser-specific or screen-resolution testing, or device compatibility evaluation.
+description: "Compatibility evaluation of a web application across browsers, viewport sizes, resolutions, zoom levels, and mobile or touch environments where available, compared against a baseline. Use when asked for compatibility testing, cross-browser testing, responsive testing, browser-specific or screen-resolution testing, or device compatibility evaluation."
 ---
 
 # Compatibility Testing

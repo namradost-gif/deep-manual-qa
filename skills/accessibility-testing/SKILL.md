@@ -1,6 +1,6 @@
 ---
 name: accessibility-testing
-description: Accessibility evaluation of a web application against WCAG 2.2 (default Level AA): keyboard navigation, focus, contrast, zoom and reflow, labels, headings, accessible names, dialogs, errors, accessible authentication. Use when asked for accessibility testing, a WCAG evaluation or audit, keyboard or screen reader checks, or to find barriers for users with disabilities.
+description: "Accessibility evaluation of a web application against WCAG 2.2 (default Level AA): keyboard navigation, focus, contrast, zoom and reflow, labels, headings, accessible names, dialogs, errors, accessible authentication. Use when asked for accessibility testing, a WCAG evaluation or audit, keyboard or screen reader checks, or to find barriers for users with disabilities."
 ---
 
 # Accessibility Testing

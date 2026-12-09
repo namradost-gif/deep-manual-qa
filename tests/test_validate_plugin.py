@@ -44,6 +44,15 @@ class ValidatorTests(unittest.TestCase):
         errors, _ = validate(self.r)
         self.assertTrue(any("'name'" in e for e in errors))
 
+    def test_unquoted_colon_in_description_is_error(self):
+        make(self.r, desc="Usability evaluation: navigation and forms")
+        errors, _ = validate(self.r)
+        self.assertTrue(any("invalid YAML" in e and "description" in e for e in errors))
+
+    def test_quoted_description_with_colon_passes(self):
+        make(self.r, desc='"Usability evaluation: navigation and \\"forms\\""')
+        self.assertEqual(validate(self.r), ([], []))
+
     def test_agent_missing_frontmatter_is_error(self):
         make(self.r)
         (self.r / "agents").mkdir()

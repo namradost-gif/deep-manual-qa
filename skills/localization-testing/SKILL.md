@@ -1,6 +1,6 @@
 ---
 name: localization-testing
-description: Localization (L10n) and internationalization (I18n) evaluation of a web application: translations, language switching, text expansion and truncation, date, time, number and currency formats, Unicode, RTL layouts, locale-specific validation, language persistence. Use when asked for localization or internationalization testing, translation validation, multilingual or locale-format checks, or RTL layout testing.
+description: "Localization (L10n) and internationalization (I18n) evaluation of a web application: translations, language switching, text expansion and truncation, date, time, number and currency formats, Unicode, RTL layouts, locale-specific validation, language persistence. Use when asked for localization or internationalization testing, translation validation, multilingual or locale-format checks, or RTL layout testing."
 ---
 
 # Localization & Internationalization Testing

@@ -1,7 +1,9 @@
 {
   "name": "deep-manual-qa",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Manual testing toolkit for web apps: usability, accessibility, compatibility and localization, with a coordinator skill and an optional runner subagent.",
-  "author": { "name": "Yuliya Los" },
+  "author": {
+    "name": "Yuliya Los"
+  },
   "license": "MIT"
 }
