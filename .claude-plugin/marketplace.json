@@ -1,0 +1,7 @@
+{
+  "name": "deep-manual-qa",
+  "owner": { "name": "Yuliya Los" },
+  "plugins": [
+    { "name": "deep-manual-qa", "source": "./", "description": "Manual web testing skills" }
+  ]
+}
