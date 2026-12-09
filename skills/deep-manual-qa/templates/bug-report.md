@@ -18,7 +18,7 @@
 ## User impact
 
 ## Evidence
-(screenshot / recording / console output / measured values; never claim evidence that was not captured)
+(screenshot / recording / console output / measured values; never claim evidence that was not captured; redact passwords, tokens and personal data)
 
 ## Recommendation
 

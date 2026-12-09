@@ -14,11 +14,11 @@
 ## 2. Testing environment
 
 ## 3. Coverage
-| Area | Tested | Result (Pass / Fail / Not tested) | Limitations |
+| Area | Tested | Result (Pass / Fail / Not Tested) | Limitations |
 |------|--------|-----------------------------------|-------------|
 
 ## 4. Findings
-| ID | WCAG criterion | Level | Severity | Confidence | Status |
+| ID | WCAG criterion | Level | Severity | Confidence | Status (Open / Needs verification) |
 |----|----------------|-------|----------|------------|--------|
 
 Per finding: title, description, WCAG reference, steps to reproduce (keyboard sequence), actual behavior, expected behavior, user impact, evidence (screenshot, measured values and tool), recommended correction (use the shared bug-report template).

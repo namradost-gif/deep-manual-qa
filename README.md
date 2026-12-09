@@ -31,7 +31,11 @@ Anything a tier cannot cover is reported as **Not Tested**, never as passed.
 If you have no browser tool and want one, installing Playwright MCP or the Claude in Chrome extension is your choice; the plugin will use it automatically. Your organization may restrict such tools.
 
 ## Install
-`/plugin marketplace add <path-or-repo>` then `/plugin install deep-manual-qa`.
+```
+/plugin marketplace add namradost-gif/deep-manual-qa
+/plugin install deep-manual-qa@deep-manual-qa
+```
+Then `/reload-plugins`. To update later: `/plugin marketplace update deep-manual-qa`.
 
 ## Usage
 - "Use deep-manual-qa to test https://example.com/checkout"
@@ -46,6 +50,6 @@ Reports are written in the language you use in the conversation.
 - Skills run one after another. Never run several browser-using agents in parallel; parallel runs need separate browser profiles and are done only on request.
 
 ## Development
-`python -m unittest discover -s tests` and `python tools/validate_plugin.py .`
+`python -m unittest discover -s tests` and `python tools/validate_plugin.py .` (checks manifests, frontmatter and that every referenced file exists). Raise `version` in `.claude-plugin/plugin.json` on every release so installed copies update.
 
-`tools/png_contrast.py` estimates text contrast from a screenshot region (approximate, stdlib only).
+`skills/accessibility-testing/scripts/png_contrast.py` estimates text contrast from a screenshot region (approximate, stdlib only).

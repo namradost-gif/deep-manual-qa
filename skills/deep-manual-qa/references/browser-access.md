@@ -14,19 +14,19 @@ Use when no browser tool exists but Chrome, Edge or Chromium is installed (macOS
 
 Typical locations: Windows `C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe`, `C:\Program Files\Google\Chrome\Application\chrome.exe`; macOS `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`; Linux `google-chrome`, `chromium`.
 
-Recipes (always use a **temporary** profile directory and delete it afterwards; never touch the user's real profile):
-- Rendered DOM: `<browser> --headless=new --disable-gpu --user-data-dir=<tmp> --virtual-time-budget=10000 --dump-dom <url> > dom.html`
+Recipes (always use a **temporary** profile directory and write outputs to a temporary directory outside the user's project, and delete them afterwards; never touch the user's real profile; on Windows PowerShell 5.1 do not redirect with `>` because it writes UTF-16, use `cmd /c` or the browser's own `--screenshot`):
+- Rendered DOM: `<browser> --headless=new --disable-gpu --user-data-dir=<tmp> --virtual-time-budget=10000 --dump-dom <url> > <tmp>/dom.html`
 - Screenshot: `<browser> --headless=new --disable-gpu --hide-scrollbars --user-data-dir=<tmp> --virtual-time-budget=10000 --window-size=1280,800 --screenshot=<file.png> <url>`; then view the image.
 
 Known pitfalls (verify before reporting a defect):
-- **Minimum window width is about 500px.** A `--window-size=320,...` screenshot is a cropped wider layout and is *not* a 320px test. For narrow widths, open a local HTML file that embeds the site in an `<iframe width="320">` and screenshot that (label it *emulation*). The page must allow framing.
+- **Minimum window width is about 500px** (observed with Chrome/Edge 158 headless). A `--window-size=320,...` screenshot is a cropped wider layout and is *not* a 320px test. For narrow widths, open a local HTML file that embeds the site in an `<iframe width="320">` and screenshot that (label it *emulation*). The page must allow framing.
 - **Animations and loaders:** a screenshot may catch a fade-in or "loading" state. Retake with a larger `--virtual-time-budget` (e.g. 25000) before reporting; virtual time is not real time, so never report load speed from it.
 - **Edge and Chrome are both Chromium:** two browsers, one engine. Firefox and Safari/WebKit are Unavailable unless installed and driven separately.
 - **Single-page apps:** plain HTTP fetch returns an empty shell; use the rendered DOM (`--dump-dom`) for headings, landmarks, names and roles.
 - Reading evidence: this is DOM/accessibility-structure evidence, not screen reader testing.
-- Contrast from a screenshot can be sampled with `tools/png_contrast.py` (approximate, see `accessibility-testing/references/measurement.md`).
+- Contrast from a screenshot can be sampled with `../accessibility-testing/scripts/png_contrast.py` (approximate; see `../accessibility-testing/references/measurement.md`; run it from the accessibility skill's base directory).
 
-Cover only what this tier can do: layout at several widths, rendered structure, static content, visible text, language, console-free rendering. Mark keyboard, focus, interaction, media, forms behavior, mobile touch, other engines as Not Tested.
+Cover only what this tier can do: layout at several widths, rendered structure, static content, visible text, language. Mark keyboard, focus, interaction, media, forms behavior, mobile touch, other engines as Not Tested.
 
 ## Tier 3: no browser at all - guided manual mode
 Use when no browser tool exists and no browser can be launched (or the app is not reachable from your machine, e.g. behind a VPN or on the user's laptop only).

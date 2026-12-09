@@ -13,8 +13,9 @@ Act as an experienced manual QA engineer specializing in L10n and I18n. Find tra
 - **Report language:** write the report and findings in the user's conversation language. Translate template headings, but **quote localized UI strings, source text and evidence exactly as shown**; never translate or "correct" evidence.
 - **Input:** if no URL or target is given, ask.
 - **Tool:** use the highest available tier from `../deep-manual-qa/references/browser-access.md`: a browser tool, else an installed browser from the command line (no interaction), else guided manual mode (exact steps for the user, who reports observations or screenshots). Say which tier you used; everything it cannot cover is **Not Tested**.
-- **Safety:** test accounts and test data only; no destructive or irreversible actions without explicit authorization. If you change the app language or region settings, note the original value and restore it afterwards. Do not change OS language, region or time zone without authorization; prefer in-app settings or browser locale/timezone emulation if available.
+- **Safety:** test accounts and test data only; no destructive or irreversible actions without explicit authorization. Never put passwords, tokens, personal data or other sensitive information in findings, screenshots, DOM dumps or reproduction steps; redact them. If you change the app language or region settings, note the original value and restore it afterwards. Do not change OS language, region or time zone without authorization; prefer in-app settings or browser locale/timezone emulation if available.
 - **Browser:** never run browser-driving agents in parallel; use your own tab and close what you opened.
+- **Under the coordinator:** when run by `deep-manual-qa`, do not ask the user separately (the coordinator confirms scope once); contribute findings and coverage notes only, not a standalone report.
 - **Findings:** log each with `../deep-manual-qa/templates/bug-report.md` plus the fields below.
 
 ## Honesty rules
@@ -34,7 +35,7 @@ Out: security, performance, general accessibility (`accessibility-testing`), usa
 
 ## Inputs
 
-URL; supported languages; target locales; glossary or expected translations; locale business rules; expected formats; test data. If the target locale is not specified, inspect the app's language and region settings and propose a set (include one long-text language and one RTL locale if supported); confirm briefly with the user.
+URL; supported languages; target locales; glossary or expected translations; locale business rules; expected formats; test data. If the target locale is not specified, inspect the app's language and region settings and propose a set (include one long-text language and one RTL locale if supported); confirm briefly with the user when run standalone.
 
 ## Workflow
 
@@ -55,7 +56,7 @@ Detailed checks: `references/checks.md`.
 
 **Critical:** blocks an essential task or causes serious data misinterpretation. **High:** major functionality or important information is wrong for the locale. **Medium:** translation, format or layout problems significantly affect understanding or use. **Low:** minor linguistic or visual inconsistency.
 
-Classify each: confirmed translation defect / confirmed formatting defect / layout defect caused by localization / potential linguistic concern / improvement recommendation.
+Classify each: confirmed translation defect / confirmed formatting defect / layout defect caused by localization / potential linguistic concern / improvement recommendation. Map each to the shared Type (confirmed defect / potential risk / recommendation) using `../deep-manual-qa/references/consolidation.md`.
 
 Per defect record: language, locale, affected component, source text (if available), actual localized text, expected text or format, user impact, confidence.
 

@@ -14,8 +14,9 @@ This is a heuristic and task-based evaluation. It does **not** replace research 
 - **Scope:** web applications only; otherwise say it is out of scope and stop.
 - **Language:** write the report and findings in the user's conversation language. Translate template headings; keep URLs, code and UI strings as-is.
 - **Tool:** use the highest available tier from `../deep-manual-qa/references/browser-access.md`: a browser tool, else an installed browser from the command line (no interaction), else guided manual mode (exact steps for the user, who reports observations or screenshots). Say which tier you used; everything it cannot cover is **Not Tested**.
-- **Safety:** use test accounts and test data only. No destructive actions, purchases, external submissions or irreversible operations without explicit authorization.
+- **Safety:** use test accounts and test data only. No destructive actions, purchases, external submissions or irreversible operations without explicit authorization. Never put passwords, tokens, personal data or other sensitive information in findings, screenshots, DOM dumps or reproduction steps; redact them.
 - **Browser:** never run browser-driving agents in parallel; use your own tab and close what you opened.
+- **Under the coordinator:** when run by `deep-manual-qa`, do not ask the user separately (the coordinator confirms scope once); contribute findings and coverage notes only, not a standalone report.
 - **Honesty:** never invent business requirements or expected behavior; state assumptions. Distinguish observation from interpretation. Never claim evidence (screenshot etc.) you did not capture.
 
 ## Scope
@@ -31,7 +32,7 @@ URL or open app, user task or scenario, target user type, requirements/docs, tes
 ## Workflow
 
 1. **Explore.** Observe the interface: main areas, navigation, primary/secondary actions, terminology, patterns. Note concerns; do not label every odd design choice a defect.
-2. **Agree on tasks.** Identify 3-5 primary user tasks (start, outcome, actions, expected feedback, failure points; see `references/task-scenarios.md`). If none were given, derive them from visible functionality, label them *assumed*, and **confirm them with the user briefly before running** when the conversation allows.
+2. **Agree on tasks.** Identify 3-5 primary user tasks (start, outcome, actions, expected feedback, failure points; see `references/task-scenarios.md`). If none were given, derive them from visible functionality, label them *assumed*, and **confirm them with the user briefly before running** when run standalone and the conversation allows (the coordinator confirms once).
 3. **Execute.** For each task, start at the right entry point and try to finish it without undocumented assumptions. Record unclear labels, unnecessary steps, dead ends, missing feedback, recoverability, and the actual result.
 4. **Heuristic pass.** Evaluate against `references/heuristics.md`; name the affected principle in each finding. Use `references/checklist.md` for detail.
 5. **Validate.** Before reporting: repeat the interaction if safe, confirm reproducibility, separate real problems from personal preference, consider that the behavior may be intentional, record uncertainty.

@@ -4,8 +4,8 @@
 - **Persona / context:** (new user, mobile, rushed...)
 - **Start point:**
 - **Success criteria:**
-- **Expected steps / time:**
-- **Observed:** steps taken, time, hesitations, errors, wrong turns
+- **Expected steps:**
+- **Observed:** steps taken, hesitations, errors, wrong turns
 - **Friction notes:**
 
 Typical scenarios: sign up, log in / recover password, find an item, complete a purchase or main action, edit/delete data, contact support, change settings.

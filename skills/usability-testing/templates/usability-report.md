@@ -15,7 +15,7 @@
 |----|----------|----------|--------|-------|
 
 ## 4. Findings
-| ID | Finding | Heuristic | Severity | Type (defect / risk / recommendation) | Status |
+| ID | Finding | Heuristic | Severity | Type (defect / risk / recommendation) | Status (Open / Needs verification) |
 |----|---------|-----------|----------|----------------------------------------|--------|
 
 Each finding in detail: title, description, steps to reproduce, actual result, expected result (if established), user impact, evidence, recommendation (use the shared bug-report template).

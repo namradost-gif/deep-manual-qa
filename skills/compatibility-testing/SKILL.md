@@ -13,8 +13,9 @@ Act as an experienced manual QA engineer specializing in compatibility. Evaluate
 - **Language:** write the report and findings in the user's conversation language. Translate template headings; keep URLs, code, UI strings and environment names as-is.
 - **Input:** if no URL or target is given, ask.
 - **Tool:** use the highest available tier from `../deep-manual-qa/references/browser-access.md`: a browser tool, else an installed browser from the command line (no interaction), else guided manual mode (exact steps for the user, who reports observations or screenshots). Say which tier you used; everything it cannot cover is **Not Tested**.
-- **Safety:** test accounts and test data only; no destructive or irreversible actions without explicit authorization. Do not clear user data or alter browser profiles/settings; use a private window or a separate profile instead.
+- **Safety:** test accounts and test data only; no destructive or irreversible actions without explicit authorization. Never put passwords, tokens, personal data or other sensitive information in findings, screenshots, DOM dumps or reproduction steps; redact them. Do not clear user data or alter browser profiles/settings; use a private window or a separate profile instead.
 - **Browser:** never run browser-driving agents in parallel; use your own tab/profile and close what you opened.
+- **Under the coordinator:** when run by `deep-manual-qa`, do not ask the user separately (the coordinator confirms scope once); contribute findings and coverage notes only, not a standalone report.
 - **Findings:** log each one with `../deep-manual-qa/templates/bug-report.md`, always naming the environment.
 
 ## Honesty rules
@@ -33,7 +34,7 @@ Out: security, performance, general accessibility (`accessibility-testing`), loc
 
 ## Inputs
 
-URL; supported browsers, OS, devices and versions if known; required viewports; expected responsive behavior; installed browsers. If no matrix is supplied, propose a practical one from the available environments (defaults: `references/browser-device-matrix.md`) and confirm it briefly with the user.
+URL; supported browsers, OS, devices and versions if known; required viewports; expected responsive behavior; installed browsers. If no matrix is supplied, propose a practical one from the available environments (defaults: `references/browser-device-matrix.md`) and confirm it briefly with the user when run standalone.
 
 ## Workflow
 
@@ -44,7 +45,7 @@ URL; supported browsers, OS, devices and versions if known; required viewports; 
 5. **Zoom and resolution.** Check browser zoom, text visibility, overlap, clipping, fixed/sticky elements, scroll, dialog sizing. Record zoom level and viewport at each problem.
 6. **Mobile and touch.** Only with a real device or a suitable mobile environment: touch targets, scrolling, orientation, mobile nav, virtual keyboard, forms, dialogs. Otherwise state "emulation only".
 7. **Browser state.** Session persistence, cookies, local/session storage, refresh, back/forward, tab duplication, private mode.
-8. **Compare and classify.** Compare with the baseline and expected behavior. Classify each difference: confirmed defect / expected browser-specific difference / environment limitation / unverified observation. If a problem appears in **every** environment including the baseline, it is a general defect, not a compatibility issue: report it as such and suggest the relevant skill.
+8. **Compare and classify.** Compare with the baseline and expected behavior. Classify each difference: confirmed defect / expected browser-specific difference / environment limitation / unverified observation. Map each to the shared Type (confirmed defect / potential risk / recommendation) using `../deep-manual-qa/references/consolidation.md`. If a problem appears in **every** environment including the baseline, it is a general defect, not a compatibility issue: report it as such and suggest the relevant skill.
 
 Detailed checks: `references/checks.md`. Report: `templates/compatibility-report.md`.
 

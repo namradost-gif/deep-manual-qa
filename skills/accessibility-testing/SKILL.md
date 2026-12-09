@@ -13,8 +13,9 @@ Act as an experienced accessibility QA engineer. Use the visible interface and t
 - **Language:** write the report and findings in the user's conversation language. Translate template headings; keep URLs, code, UI strings and WCAG criterion numbers as-is.
 - **Input:** if no URL or target is given, ask.
 - **Tool:** use the highest available tier from `../deep-manual-qa/references/browser-access.md`: a browser tool, else an installed browser from the command line (no interaction), else guided manual mode (exact steps for the user, who reports observations or screenshots). Say which tier you used; everything it cannot cover is **Not Tested**.
-- **Safety:** test accounts and test data only; no destructive or irreversible actions without explicit authorization.
+- **Safety:** test accounts and test data only; no destructive or irreversible actions without explicit authorization. Never put passwords, tokens, personal data or other sensitive information in findings, screenshots, DOM dumps or reproduction steps; redact them.
 - **Browser:** never run browser-driving agents in parallel; use your own tab and close what you opened.
+- **Under the coordinator:** when run by `deep-manual-qa`, do not ask the user separately (the coordinator confirms scope once); contribute findings and coverage notes only, not a standalone report.
 - **Findings:** log each one with `../deep-manual-qa/templates/bug-report.md` plus the extra fields below.
 
 ## Honesty rules (most important)
@@ -34,7 +35,7 @@ Out: security, performance, general usability unrelated to accessibility (`usabi
 
 ## Standard
 
-WCAG 2.2. Default target: **Level AA**. Level A is included in AA; AAA only when requested or applicable. Mention which 2.2-new criteria apply (2.4.11, 2.5.7, 2.5.8, 3.3.7, 3.3.8, 3.2.6, 3.3.8); note that 4.1.1 is obsolete in 2.2.
+WCAG 2.2. Default target: **Level AA**. Level A is included in AA; AAA only when requested or applicable. Mention which 2.2-new criteria apply (2.4.11, 2.5.7, 2.5.8, 3.2.6, 3.3.7, 3.3.8); note that 4.1.1 is obsolete in 2.2.
 
 For each finding record: WCAG version, criterion number and name, conformance level, observed behavior, evidence, **confidence** (High/Medium/Low), affected component and interaction, severity.
 
@@ -68,4 +69,5 @@ Report counts, not compliance claims: criteria tested vs. criteria identified as
 ## References
 
 - `references/wcag-2-2-aa.md`, `references/checklist.md`, `references/keyboard-and-screen-reader.md`, `references/measurement.md`
+- `scripts/png_contrast.py` (approximate contrast sampling from a screenshot)
 - `templates/accessibility-report.md`

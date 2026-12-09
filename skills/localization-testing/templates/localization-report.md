@@ -14,11 +14,11 @@
 |----------|--------|---------------------|---------------|--------|
 
 ## 3. Areas evaluated
-| Area | Result (Pass / Fail / Not tested) | Notes |
+| Area | Result (Pass / Fail / Not Tested) | Notes |
 |------|-----------------------------------|-------|
 
 ## 4. Findings
-| ID | Category | Locale | Severity | Classification (confirmed / potential / recommendation) | Status |
+| ID | Category | Locale | Severity | Classification (confirmed / potential / recommendation) | Status (Open / Needs verification) |
 |----|----------|--------|----------|--------------------------------------------------------|--------|
 
 Per finding: title, description, language and locale, source text, actual text/format (quoted exactly), expected text/format, steps to reproduce, user impact, evidence, confidence, recommendation (use the shared bug-report template).

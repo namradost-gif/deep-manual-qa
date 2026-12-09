@@ -30,3 +30,19 @@ Summarize the main risks from findings and coverage: impact on essential journey
 
 ## Final assessment outcomes
 No confirmed defects in the tested scope / Defects identified / Significant risks identified / Assessment incomplete / Additional testing required.
+
+## Mapping specialist classes to the shared Type
+The consolidated report uses one set of types: **confirmed defect / potential risk / recommendation**. Keep the specialist class as a sub-label in the title or notes.
+
+| Specialist class | Shared Type |
+|------------------|-------------|
+| Compatibility: confirmed defect | confirmed defect |
+| Compatibility: unverified observation | potential risk |
+| Compatibility: expected browser-specific difference | recommendation (or no finding) |
+| Compatibility: environment limitation | not a finding: list under Testing limitations |
+| Localization: confirmed translation / formatting / layout defect | confirmed defect (sub-label: translation, formatting or layout) |
+| Localization: potential linguistic concern | potential risk |
+| Localization: improvement recommendation | recommendation |
+| Accessibility: criterion violation with evidence | confirmed defect |
+| Accessibility: suspected or not measured | potential risk |
+| Usability: confirmed defect / usability risk / improvement recommendation | same names |

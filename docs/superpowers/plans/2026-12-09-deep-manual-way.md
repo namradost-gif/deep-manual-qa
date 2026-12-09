@@ -1,4 +1,6 @@
-﻿# Deep Manual QA Implementation Plan
+> **Historical document.** Initial implementation plan; the plugin was later renamed to Deep Manual QA and changed (see `docs/design.md` and the README for the current state).
+
+# Deep Manual QA Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
